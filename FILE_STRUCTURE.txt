@@ -1,0 +1,138 @@
+SLO Monitoring System - Complete File Structure
+================================================
+
+Root Directory:
+├── README.md                           # Quick start guide
+├── SETUP_GUIDE.md                     # Complete setup instructions
+├── FILE_STRUCTURE.txt                 # This file
+├── ui-demo.html                       # Interactive UI demo
+├── documentation/
+│   └── slo-dashboard-architecture.md  # Detailed architecture
+├── scripts/
+│   └── setup-iam.sh                   # Automated IAM setup script
+├── slo-backend/                       # Backend microservice repository
+└── slo-frontend/                      # Frontend microservice repository
+
+Backend Service (slo-backend/):
+================================
+slo-backend/
+├── README.md                          # Backend-specific documentation
+├── .gitignore                         # Git ignore rules
+├── .env.example                       # Environment variables template
+├── Dockerfile                         # Container definition
+├── requirements.txt                   # Python dependencies
+├── .github/
+│   └── workflows/
+│       └── deploy.yml                 # CI/CD pipeline
+└── app/
+    ├── __init__.py                    # Package initialization
+    ├── main.py                        # FastAPI application entry
+    ├── database.py                    # SQLAlchemy models & connection
+    ├── collector.py                   # GCP data collection service
+    ├── aggregator.py                  # Reliability calculation service
+    └── action_generator.py            # Action items generator
+
+Frontend Service (slo-frontend/):
+==================================
+slo-frontend/
+├── README.md                          # Frontend-specific documentation
+├── .gitignore                         # Git ignore rules
+├── .env.example                       # Environment variables template
+├── Dockerfile                         # Container definition
+├── package.json                       # NPM dependencies
+├── tsconfig.json                      # TypeScript configuration
+├── .github/
+│   └── workflows/
+│       └── deploy.yml                 # CI/CD pipeline
+├── nginx/
+│   └── nginx.conf                     # Production server config
+├── public/
+│   └── index.html                     # HTML template
+└── src/
+    ├── index.tsx                      # Application entry point
+    ├── App.tsx                        # Main app component
+    ├── components/
+    │   ├── Level1/
+    │   │   ├── DepartmentOverview.tsx # Department dashboard
+    │   │   ├── ProjectCard.tsx        # Project cards (to be added)
+    │   │   └── ActionItems.tsx        # Action items (to be added)
+    │   ├── Level2/
+    │   │   ├── ProjectDetail.tsx      # Project detail view
+    │   │   ├── CUJCard.tsx            # CUJ cards (to be added)
+    │   │   └── ActionItems.tsx        # Action items (to be added)
+    │   ├── Level3/
+    │   │   ├── CUJDetail.tsx          # CUJ detail view
+    │   │   ├── SLOCard.tsx            # SLO cards (to be added)
+    │   │   └── ActionItems.tsx        # Action items (to be added)
+    │   └── shared/
+    │       ├── ReliabilityGauge.tsx   # Circular gauge component
+    │       ├── StatusBadge.tsx        # Status indicators (to be added)
+    │       ├── ErrorBudgetBar.tsx     # Progress bar (to be added)
+    │       ├── Navigation.tsx         # Breadcrumbs (to be added)
+    │       └── LoadingSpinner.tsx     # Loading state
+    ├── services/
+    │   └── api.ts                     # Backend API client
+    └── styles/
+        └── globals.css                # Global styles (to be added)
+
+Key Features:
+=============
+
+Backend:
+- FastAPI REST API with 10+ endpoints
+- PostgreSQL (Cloud SQL) integration
+- Daily automated data collection via Cloud Scheduler
+- Multi-level reliability aggregation
+- Smart action item generation
+- Cross-project GCP monitoring access
+
+Frontend:
+- React 18 + TypeScript SPA
+- 3-level hierarchical dashboard
+- Real-time reliability metrics
+- Interactive navigation
+- Responsive design
+- Professional UI components
+
+Infrastructure:
+- GitHub Actions CI/CD for both services
+- Environment-based deployment (dev/staging/prod)
+- Cloud Run serverless deployment
+- Automated IAM setup script
+- Complete documentation
+
+Deployment:
+===========
+
+1. Create two GitHub repositories:
+   - Repository 1: Copy contents of slo-backend/
+   - Repository 2: Copy contents of slo-frontend/
+
+2. Configure GitHub Secrets (see SETUP_GUIDE.md)
+
+3. Push to main branch → Automatic deployment
+
+4. Set up IAM permissions:
+   - Run scripts/setup-iam.sh
+   - Grant access to 10 monitored projects
+
+5. Access your dashboard at the Cloud Run URLs
+
+Documentation:
+==============
+
+- README.md           : Quick start and overview
+- SETUP_GUIDE.md      : Complete step-by-step setup (12 sections)
+- architecture.md     : Detailed system design
+- slo-backend/README  : Backend API documentation
+- slo-frontend/README : Frontend development guide
+- ui-demo.html        : Interactive UI prototype
+
+Support:
+========
+
+For deployment issues, troubleshooting, and architecture questions,
+refer to SETUP_GUIDE.md sections 10-12.
+
+Cost: ~$90-160/month on GCP
+
